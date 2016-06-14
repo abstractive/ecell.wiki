@@ -58,7 +58,14 @@ Shape
     it belongs with some kind of faculty, such as making assertions.
 -   `Figure` is the Ruby class which Figures are instances of.
 -   A **Shape** is a subclass of `Figure`. Each Figure is an instance of
-    some Shape.
+    some Shape. Figures of one Shape may provide different (but related)
+    functionality to different Pieces depending on which Faces they make
+    use of.
+-   A **Face** is a module within a Shape which may be mixed into instances
+    of that Shape to provide specific functionality. For example, there may
+    be a single Shape for the Figures involved in logging, but Pieces that
+    emit logging messages may extend their Figure with one Side, while the
+    logging server Piece extends its Figure with a different one.
 
 Stroke
 ------
