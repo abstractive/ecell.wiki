@@ -43,7 +43,7 @@ Design
 ------
 
 -   A **Design** is a partial description of a Piece, satisfying a
-    certain protocol, that may be used as part of a Sketch. Designs
+    certain object protocol, that may be used as part of a Sketch. Designs
     describe a fragment of business logic that may be part of the
     behavior of multiple Pieces. Designs can specify Figures and Lines
     that should be part of a piece.
