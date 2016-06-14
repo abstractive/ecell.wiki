@@ -65,7 +65,7 @@ Shape
 Stroke
 ------
 
--   A **Line** is an abstract link between Pieativnces. An actor which
+-   A **Line** is an abstract link between Pieces. An actor which
     functions as a high-level interface to such a link may also be
     referred to as a **Line**.
 -   `Line` is the Ruby class which Line objects are instances of.
