@@ -57,10 +57,8 @@ Shape
 -   A **Figure** is an actor which serves to provide the Piece to which
     it belongs with some kind of faculty, such as making assertions.
 -   `Figure` is the Ruby class which Figures are instances of.
--   A subclass of `Figure` may be referred to as a **Shape**. A module
-    providing functionality intended to directly extend a Subject may
-    also be referred to as a **Shape**. Each Figure is an instance of
-    some Shape of the first kind.
+-   A **Shape** is a subclass of `Figure`. Each Figure is an instance of
+    some Shape.
 
 Stroke
 ------
