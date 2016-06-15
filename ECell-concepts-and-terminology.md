@@ -11,6 +11,7 @@ Guidelines
 ==========
 
 - Ruby classes should be named after the class of their instances - i.e. a Ruby class should be named `Foo` if and only if an instance of it will be referred to as "a Foo". (`Color` seems to not follow this rule - I'll treat it as a special case.)
+  * Maybe not, after all - the convention for Shapes and their Faces also differs...
 - It's a good idea to have terms that refer to the class of subclasses of a particular Ruby class - but these terms should never be used to refer to the class of these Ruby classes' instances!
 - There should be some consistency - in particular, ideally, all of the things referred to by terms in a given terminological group should be the same sort of thing.
 
@@ -35,8 +36,8 @@ Shape
 
 - A **Figure** is an actor which serves to provide the Piece to which it belongs with some kind of faculty, such as making assertions.
 - `Figure` is the Ruby class which Figures are instances of.
-- A **Shape** is a subclass of `Figure`. Each Figure is an instance of some Shape. Figures of one Shape may provide different (but related) functionality to different Pieces depending on which Faces they make use of.
-- A **Face** is a module within a Shape which may be mixed into instances of that Shape to provide specific functionality. For example, there may be a single Shape for the Figures involved in logging, but Pieces that emit logging messages may extend their Figure with one Side, while the logging server Piece extends its Figure with a different one.
+- A **Shape** is a subclass of `Figure`. Each Figure is an instance of some Shape. Figures of one Shape may provide different (but related) functionality to different Pieces depending on which Faces they make use of. Shape names should be nouns that stand for the overall system functionality they contribute to, like `Logging` or `Calling`.
+- A **Face** is a module within a Shape which may be mixed into instances of that Shape to provide specific functionality. For example, there may be a single Shape for the Figures involved in logging, but Pieces that emit logging messages may extend their Figure with one Shape, while the logging server Piece extends its Figure with a different one. Face names should be verbs that describe the action they provide Figures the ability to perform, like `Assert` or `Dump`.
 
 Stroke
 ------
