@@ -41,7 +41,8 @@ This will bring an instance of the `Answerer` sketch online, ready to answer cal
 
 Here is an example of a self-contained, working mesh:
 
-```ruby#!/usr/bin/env ruby
+```ruby
+#!/usr/bin/env ruby
 require 'ecell/elements/subject'
 require 'ecell/base/designs/follower'
 require 'ecell/base/designs/answerer'
