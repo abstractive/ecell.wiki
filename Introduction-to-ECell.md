@@ -41,8 +41,7 @@ This will bring an instance of the `Answerer` sketch online, ready to answer cal
 
 Here is an example of a self-contained, working mesh:
 
-```ruby
-#!/usr/bin/env ruby
+```ruby#!/usr/bin/env ruby
 require 'ecell/elements/subject'
 require 'ecell/base/designs/follower'
 require 'ecell/base/designs/answerer'
@@ -78,10 +77,9 @@ class Fib < ECell::Elements::Subject
     a, b = 0, 1
     every(1) do # Celluloid `every` method
       # synchronously place a call to the piece with the id `@adder_id`
-      ECell.call_sync(@adder_id).add(a, b) do |answer|
-        a, b = b, answer.returns
-      end
-      info(a)
+      answer = ECell.call_sync(@adder_id).add(a, b)
+      a, b = b, answer.returns
+      info(message: a)
     end
   end
 end
@@ -102,14 +100,14 @@ bindings = {
 # without the pieces needing to make pre-known bindings,
 # so they don't need to be configured here.
 
-switch ARGV[0]
-case "monitor"
+case ARGV[0]
+when "monitor"
   ECell::Run.run! ECell::Base::Sketches::Monitor,
     piece_id: :monitor, bindings: bindings, leader: :monitor, followers: [:adder, :fib]
-case "adder"
+when "adder"
   ECell::Run.run! Adder,
     piece_id: :adder, bindings: bindings, leader: :monitor
-case "fib"
+when "fib"
   ECell::Run.run! Fib,
     piece_id: :fib, bindings: bindings, leader: :monitor, adder_id: :adder
 end
