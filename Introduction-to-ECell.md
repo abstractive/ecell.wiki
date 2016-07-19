@@ -101,17 +101,21 @@ bindings = {
 # without the pieces needing to make pre-known bindings,
 # so they don't need to be configured here.
 
+log_dir = File.expand_path("../logs", __FILE__)
+
+basic_conf = {bindings: bindings, leader: :monitor, log_dir: log_dir}
+
 case ARGV[0]
 when "monitor"
   ECell::Run.run! ECell::Base::Sketches::Monitor,
-    piece_id: :monitor, bindings: bindings, leader: :monitor, followers: [:adder, :fib]
+    basic_conf.merge(piece_id: :monitor, followers: [:adder, :fib])
 when "adder"
   ECell::Run.run! Adder,
-    piece_id: :adder, bindings: bindings, leader: :monitor
+    basic_conf.merge(piece_id: :adder)
 when "fib"
   ECell::Run.run! Fib,
-    piece_id: :fib, bindings: bindings, leader: :monitor, adder_id: :adder
+    basic_conf.merge(piece_id: :fib, adder_id: :adder)
 end
 ```
 
-You should be subsequently be able to just run `./mesh.rb monitor`, `./mesh.rb adder`, and `./mesh.rb fib` (in no particular order, as long as they're all started reasonably close to one another), even from different machines. Check the logs for `monitor` - they should contain the expected periodic messages from `fib`.
+Save this as `mesh.rb` and then make a `logs` directory next to it. If your current `ruby` command is supplied by Rubinius, you should be able to just run `./mesh.rb monitor`, `./mesh.rb adder`, and `./mesh.rb fib` (in no particular order, as long as they're all started reasonably close to one another), even on different machines from each other. Check the logs for `monitor` - they should contain the expected periodic messages from `fib`.
