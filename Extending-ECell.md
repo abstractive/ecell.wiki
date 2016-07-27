@@ -17,3 +17,25 @@ module ECell::Autoload::Strokes
   end
 end
 ```
+
+# Shapes
+To make your own Shape, just subclass `Figure`. Each Face of the Shape should be a module in the Shape. You can use the method `Figure.lines` to generate shortcut methods for accessing the Lines that the Figure will use. Here's an example:
+
+```ruby
+class Storage < ECell::Elements::Figure
+  lines :storage_req, :storage_rep, :storage_push, :storage_pull
+
+  def initialize(options)
+    super
+    @stored = {}
+  end
+
+  # example is WIP - will write the rest later
+
+  module Store
+  end
+
+  module Query
+  end
+end
+```
