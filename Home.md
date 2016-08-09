@@ -1,1 +1,1 @@
-Welcome to the ecell wiki!
+# WARNING: all of the pages on the wiki are based on an old version of ECell and are no longer correct!!!
